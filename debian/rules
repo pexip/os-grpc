@@ -75,6 +75,10 @@ override_dh_auto_clean:
 	$(RM) $(CURDIR)/a.out
 
 override_dh_auto_configure:
+	# truncate etc/roots.pem so we ship an empty trust root
+	# all downstream users should use the system trust root instead
+	truncate --size 0 etc/roots.pem
+
 	mkdir -p $(CURDIR)/third_party/googletest/
 	ln -sf /usr/src/googletest/googlemock/ \
 		$(CURDIR)/third_party/googletest/
@@ -181,6 +185,10 @@ override_dh_auto_install:
 
 	# We currently don't ship this
 	rm -f debian/tmp/usr/lib/$(DEB_HOST_MULTIARCH)/pkgconfig/grpcpp_otel_plugin.pc
+
+	# Ensure we never ship a non-empty trust root bundle.
+	# We *want* our applications to use the system one.
+	! find debian -name roots.pem -size +0 | grep .
 
 %:
 	dh $@ --builddir=$(BUILD_SHARED_DIR) --buildsystem=cmake \

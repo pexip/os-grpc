@@ -1,3 +1,9 @@
+grpc (1.82.0-1+pexip25u5) pexip-trixie; urgency=medium
+
+  * ship an empty roots.pem to explicitly avoid trusting revoked certs.
+
+ -- Huw Jones <huw@pexip.com>  Mon, 26 Oct 2026 16:47:25 +0000
+
 grpc (1.82.0-1+pexip25u4) pexip-trixie; urgency=medium
 
   * server: add plumbing to allow fetching the underlying peer socket FD
